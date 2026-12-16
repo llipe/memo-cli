@@ -2,14 +2,14 @@
   "$comment": "Registry of pnpm audit advisories we have reviewed and chosen to ignore. Every GHSA listed under auditConfig.ignoreGhsas in pnpm-workspace.yaml MUST have exactly one entry here. tests/security/ignored-advisories.test.ts fails once reviewBy has passed, once a patched version is installed, or if the two lists drift apart. Re-review: run `npm view <package> versions` and read the advisory; if still unpatched, bump reviewedOn/reviewBy (max 30-day window).",
   "ignores": [
     {
-      "ghsa": "GHSA-gcqx-w48m-w2h4",
-      "package": "deepmerge",
-      "vulnerableUpTo": "4.3.1",
-      "patchedVersions": null,
-      "exposure": "dev-only. Pulled in by jest-config to merge the repository's own jest configuration; no untrusted object ever reaches it, and it is absent from the published package's production tree.",
-      "reviewedOn": "2026-11-06",
-      "reviewBy": "2026-12-06",
-      "issue": "https://github.com/llipe/memo-cli/issues/122"
+      "ghsa": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "vulnerableUpTo": "14.0.5",
+      "patchedVersions": ">=14.0.6",
+      "exposure": "dev-only. glob 7.2.3 is pulled in by jest 29 (jest-config, jest-runtime, @jest/reporters, test-exclude), which requires glob ^7 and cannot take the patched 14.x line without a jest 30 major upgrade. The flaw drops an absolute ignore pattern when the root path contains braces; here it could at most mis-select test or coverage files in a checkout whose path contains braces. Absent from the published package's production tree.",
+      "reviewedOn": "2026-12-15",
+      "reviewBy": "2027-01-14",
+      "issue": "https://github.com/llipe/memo-cli/issues/132"
     }
   ]
 }
