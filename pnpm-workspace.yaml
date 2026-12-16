@@ -12,4 +12,4 @@ auditConfig:
   # tests/security/advisory-ignores.json; that test fails once the review deadline
   # passes or a patched version is installed, so these cannot be forgotten.
   ignoreGhsas:
-    - GHSA-gcqx-w48m-w2h4 # deepmerge <=4.3.1, dev-only (jest-config), no patch published
+    - GHSA-c6wh-w8c3-cv3g # glob <=14.0.5, dev-only (jest 29 requires glob ^7); patch needs jest 30
